@@ -19,16 +19,16 @@ jobs:
       - self-hosted
       - platform-eng-ent
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v2.8.0
 
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v2.3.4
 
       - name: Install pre-commit and run autoupdate
         run: |
           pip install pre-commit
           pre-commit autoupdate
 
-      - uses: peter-evans/create-pull-request@v3
+      - uses: peter-evans/create-pull-request@v3.14.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: update/pre-commit-hooks
